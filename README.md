@@ -1,107 +1,54 @@
-# HealthAI Health Companion
+# HealthAI Health Assistant
 
-A simplified, AI-powered health and wellness companion with personalized guidance. This project has been optimized by removing unnecessary bloat and dependencies.
+An AI-powered health and wellness companion with personalized guidance.
 
 ## Features
-
-- **AI Health Assistant**: Get personalized health and fitness advice
-- **Clean UI**: Simplified, modern interface without unnecessary complexity
-- **Fast Performance**: Optimized for speed and efficiency
-- **Minimal Dependencies**: Only essential packages included
+- **Real-time Chat**: Stream responses with AI SDK
+- **Health-focused**: Specialized in nutrition, exercise, wellness, and mental health
+- **Comprehend API**:  Upload PDF and get insights, entities with AWS Comprehend results
 
 ## Tech Stack
 
 ### Frontend
-- **Next.js 13** - React framework
-- **TypeScript** - Type safety
-- **Tailwind CSS** - Styling
-- **AI SDK** - AI integration
+- **Next.js 14** - React framework with App Router
+- **Tailwind CSS** - Styling with animations
+- **AI SDK** - OpenAI integration
 
 ### Backend
 - **FastAPI** - Python web framework
-- **OpenAI GPT-4** - AI model
+- **OpenAI GPT-4o** - AI model
 - **Pydantic** - Data validation
+- **JWT** - Authentication
+- **AWS Comprehend Medical** - Medical document analysis (health.py, comprehend.py)
 
-## Getting Started
+## Quick Start
 
 ### Prerequisites
 - Node.js 18+
 - Python 3.8+
-- Docker (optional)
 - OpenAI API key
 
-### Development Setup
+### Setup
 
-1. **Clone the repository**
+1. **Clone and install**
    ```bash
    git clone <repository-url>
    cd health-chat
-   ```
-
-2. **Install dependencies**
-   ```bash
-   # Frontend
    pnpm install
-   
-   # Backend
-   pip install -r requirements.txt
    ```
 
-3. **Set environment variables**
+2. **Environment variables**
    ```bash
-   export OPENAI_API_KEY="your-api-key-here"
+   # Create .env file
+   echo "OPENAI_API_KEY=your-api-key-here" > .env
    ```
 
-4. **Run the application**
+3. **Run development servers**
    ```bash
-   # Development mode
-   npm run dev
-   
-   # Or using Docker
-   make dev
+   # Runs both frontend (Next.js) and backend (FastAPI) concurrently
+   pnpm dev
    ```
 
-### Docker Deployment
-
-```bash
-# Build and run
-make build
-make dev
-
-# Clean up
-make clean
-```
-
-## Project Structure
-
-```
-health-chat/
-├── api/                 # FastAPI backend
-├── app/                 # Next.js app directory
-├── components/          # React components
-├── lib/                 # Utility functions
-├── hooks/               # Custom React hooks
-└── public/              # Static assets
-```
-
-## What Was Removed
-
-This project has been cleaned up by removing:
-
-- **Unused dependencies**: `@ai-sdk/ui-utils`, `usehooks-ts`, `zod`, `framer-motion`
-- **Complex UI libraries**: `react-markdown`, `remark-gfm`, `tailwindcss-animate`
-- **Unused components**: Weather widget, complex markdown renderer
-- **Over-engineered features**: Complex button variants, unnecessary animations
-- **Deployment complexity**: Simplified Docker setup, removed health checks
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License.
+4. **Access the application**
+   - Frontend: http://localhost:3000
+   - Backend API: http://localhost:8000
